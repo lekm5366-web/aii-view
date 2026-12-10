@@ -480,7 +480,8 @@ function gamesFor(di){
   var r=CLUBS.map(function(c,k){return CLUBS[(k+di+1)%10]}),out=[],wk=DAYS[di].wk;
   for(var k=0;k<5;k++){var a=r[2*k],b=r[2*k+1];if((di+1+k)%2){var t=a;a=b;b=t}if(b.id==='kiw'){t=a;a=b;b=t}
     out.push({id:di+'-'+k,di:di,home:a,away:b,time:(wk===0||wk===6)?'14:00':'18:30'})}
-  if(di===0){var ni=-1;out.forEach(function(x,j){if(x.home.id==='nc'||x.away.id==='nc')ni=j});if(ni>=0){var gN=out[ni];if(gN.away.id==='nc'){var tt=gN.home;gN.home=gN.away;gN.away=tt}out.splice(ni,1);out.splice(1,0,gN);out.forEach(function(x,j){x.id=di+'-'+j})}}
+  if(di===0){var ni=-1;out.forEach(function(x,j){if(x.home.id==='nc'||x.away.id==='nc')ni=j});if(ni>=0){var gN=out[ni];if(gN.away.id==='nc'){var tt=gN.home;gN.home=gN.away;gN.away=tt}out.splice(ni,1);out.splice(1,0,gN);out.forEach(function(x,j){x.id=di+'-'+j})}
+    var hi=-1,si=-1;out.forEach(function(x,j){if(x.home.id==='han'||x.away.id==='han')hi=j;if(x.home.id==='sam'||x.away.id==='sam')si=j});if(hi>=0&&si>=0){var gH=out[hi],gS=out[si];if(hi!==si){var xo=gH.home.id==='han'?gH.away:gH.home,yo=gS.home.id==='sam'?gS.away:gS.home;var han=CLUBS.filter(function(c){return c.id==='han'})[0],sam=CLUBS.filter(function(c){return c.id==='sam'})[0];var nH={di:di,home:han,away:sam,time:gH.time},nO={di:di,home:xo,away:yo,time:gH.time};out=out.filter(function(x,j){return j!==hi&&j!==si});out.splice(1,0,nH);out.push(nO)}else{gH.home=CLUBS.filter(function(c){return c.id==='han'})[0];gH.away=CLUBS.filter(function(c){return c.id==='sam'})[0];out.splice(hi,1);out.splice(1,0,gH)}out.forEach(function(x,j){x.id=di+'-'+j})}}
   return out;
 }
 function gameById(id){var p=id.split('-');return gamesFor(+p[0])[+p[1]]}
@@ -807,7 +808,7 @@ function vMyInfo(){var u=S.user||'',m=u.length>2?u[0]+'*'+u.slice(-1):u;
   '<div class="mysec"><h4>내 정보 수정</h4><button class="myrow" data-a="vfStart" style="width:100%"><span style="color:var(--ink);font-size:15px">내 정보 수정하기</span><b>›</b></button></div></div>'+tabs()}
 
 function vDate(){
-  var gs=gamesFor(S.di).slice().sort(function(x,y){function r(g){return g.home.id==='kiw'?2:g.home.id==='nc'?1:0}return r(y)-r(x)});
+  var gs=gamesFor(S.di).slice().sort(function(x,y){function r(g){return g.home.id==='kiw'?2:g.home.id==='han'&&g.away.id==='sam'?1.5:g.home.id==='nc'?1:0}return r(y)-r(x)});
   return hd('날짜 선택',{noback:true})+
   '<div class="body"><div class="monsel"><button data-a="mon" data-v="-1" aria-label="이전 달"'+(MON()<=11?' disabled':'')+'><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>2026. '+MON()+'</h2><button data-a="mon" data-v="1" aria-label="다음 달"'+(MON()>=12?' disabled':'')+'><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
   '<div class="days" role="tablist">'+DAYS.filter(function(d){return d.m===MON()}).map(function(d){var c=d.wk===6?' sat':d.wk===0?' sun':'';return '<button role="tab" aria-selected="'+(d.i===S.di)+'" class="day'+c+(d.i===S.di?' on':'')+'" data-a="day" data-v="'+d.i+'"><small>'+d.dow+'</small><b class="tnum">'+d.d+'</b></button>'}).join('')+'</div>'+
