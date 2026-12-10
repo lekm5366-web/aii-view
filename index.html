@@ -808,7 +808,7 @@ function vMyInfo(){var u=S.user||'',m=u.length>2?u[0]+'*'+u.slice(-1):u;
   '<div class="mysec"><h4>내 정보 수정</h4><button class="myrow" data-a="vfStart" style="width:100%"><span style="color:var(--ink);font-size:15px">내 정보 수정하기</span><b>›</b></button></div></div>'+tabs()}
 
 function vDate(){
-  var gs=gamesFor(S.di).slice().sort(function(x,y){function r(g){return g.home.id==='kiw'?2:g.home.id==='han'&&g.away.id==='sam'?1.5:g.home.id==='nc'?1:0}return r(y)-r(x)});
+  var gs=gamesFor(S.di).slice().sort(function(x,y){function r(g){return g.home.id==='kiw'?2:g.home.id==='han'&&g.away.id==='sam'?3:g.home.id==='nc'?1:0}return r(y)-r(x)});
   return hd('날짜 선택',{noback:true})+
   '<div class="body"><div class="monsel"><button data-a="mon" data-v="-1" aria-label="이전 달"'+(MON()<=11?' disabled':'')+'><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><h2>2026. '+MON()+'</h2><button data-a="mon" data-v="1" aria-label="다음 달"'+(MON()>=12?' disabled':'')+'><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button></div>'+
   '<div class="days" role="tablist">'+DAYS.filter(function(d){return d.m===MON()}).map(function(d){var c=d.wk===6?' sat':d.wk===0?' sun':'';return '<button role="tab" aria-selected="'+(d.i===S.di)+'" class="day'+c+(d.i===S.di?' on':'')+'" data-a="day" data-v="'+d.i+'"><small>'+d.dow+'</small><b class="tnum">'+d.d+'</b></button>'}).join('')+'</div>'+
