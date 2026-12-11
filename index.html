@@ -1068,7 +1068,7 @@ function aiRev(z){var n=(z.n||'')+' '+(z.g||'')+' '+(z.n0||''),one=/1루/.test(n
  var d=[];if(gs.length)d.push(gs.slice(0,2).join(', ')+' 쪽으로 들어오면 가까워요.');else d.push('가까운 출입구로 들어와 통로를 따라 이동하면 돼요.');if(fs.length)d.push('근처에 '+fs.slice(0,3).join(', ')+' 등이 있어요.');
  var r=[];if(ch)r.push('응원 분위기를 즐기고 싶은 분');if(tb)r.push('먹으면서 편하게 보고 싶은 분');if(out)r.push('홈런볼을 노리는 분');if(hi)r.push('경기 전체 흐름을 보고 싶은 분');if(lo&&!tb)r.push('선수를 가까이서 보고 싶은 분');if(mid)r.push('투타 승부를 제대로 보고 싶은 분');if(!r.length)r.push('편하게 경기를 보고 싶은 분');
  var L=function(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
- return '<div class="airv"><p>'+z.mapst.replace(/야구장|파크|필드|스카이돔/,function(m){return m})+' '+pos+'이에요. '+ex+'</p><b>👀 시야</b>'+L(v)+'<b>🚪 동선</b>'+L(d)+'<b>💡 이런 분께 추천</b>'+L(r.slice(0,3))+'</div>'}
+ return '<div class="airv"><p>'+z.mapst.replace(/야구장|파크|필드|스카이돔/,function(m){return m})+' '+pos+'이에요. '+ex+'</p></div>'}
 function blogBody(z){var P=BLOG[z.mapst]||[];
  return '<p class="blh">'+z.n+' 후기</p>'+aiRev(z)+
  '<p class="blh">'+z.mapst+' 일반 정보</p>'+P.map(function(x){return '<a class="blg" href="'+x[4]+'" target="_blank" rel="noopener"><b>'+x[0]+'</b><p>'+x[1]+'</p><small>'+x[2]+(x[3]?'  '+x[3]:'')+'  ›</small></a>'}).join('')}
