@@ -1267,9 +1267,9 @@ function render(){
   var chg=render.last&&render.last!==S.screen,dir=S.tdir?S.tdir:(S.stack.length>(render.sl||0))?'fwd':(S.stack.length<(render.sl||0)?'bwd':'fade');
   $app.innerHTML=pkRw(SCR[S.screen]());pkHyd($app);
   $app.classList.remove('tr-fwd','tr-bwd','tr-fade');if(chg){void $app.offsetWidth;$app.classList.add('tr-'+dir)}
-  render.last=S.screen;render.sl=S.stack.length;S.tdir=null;
+  var fresh=render.last!==S.screen;render.last=S.screen;render.sl=S.stack.length;S.tdir=null;
   var b=$app.querySelector('.body');if(b&&st)b.scrollTop=st;
-  if(S.screen==='chat'){var cb=$app.querySelector('.chb');if(cb)cb.scrollTop=cb.scrollHeight}
+  if(S.screen==='chat'){var cb=$app.querySelector('.chb');if(cb)cb.scrollTop=fresh?0:cb.scrollHeight}
   var im1=$app.querySelector('#im');if(im1){if(sv){im1.scrollLeft=sv.x*im1.scrollWidth-im1.clientWidth/2;im1.scrollTop=sv.y*im1.scrollHeight-im1.clientHeight/2}else{var hm=MAPS[S.game.home.st];im1.scrollLeft=(im1.scrollWidth-im1.clientWidth)/2;im1.scrollTop=Math.max(0,(hm.H[1]/hm.h)*im1.scrollHeight-im1.clientHeight*0.7)}}
   if(im1)mapZoomBind(im1);
   if(S.screen==='layout')drawLayout();
